@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RADAR DE OPORTUNIDAD LOCAL™</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8ef;--accent:#5b5ce2;--accent2:#10a37f;--danger:#e55353;--warn:#f2a93b;--shadow:0 10px 30px rgba(20,30,55,.08)}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#171a35,#353aa2);color:#fff;padding:28px 18px 24px}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+.brand{font-size:13px;letter-spacing:.12em;font-weight:800;opacity:.8}.hero{display:flex;gap:20px;align-items:end;justify-content:space-between}.hero h1{font-size:clamp(26px,5vw,44px);margin:8px 0 4px}.hero p{margin:0;color:#dce0ff}
+.badge{background:rgba(255,255,255,.12);padding:10px 14px;border-radius:999px;font-size:12px}
+main{padding:24px 0 60px}.grid{display:grid;grid-template-columns:360px 1fr;gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h2,.card h3{margin:0 0 12px}
+label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#596274;margin:16px 0 7px}
+input,textarea,select{width:100%;border:1px solid #d7dce5;border-radius:11px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:92px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#eef0ff;color:#30339a}.ghost{background:#f3f5f8;color:#394150}.danger{background:#fff0f0;color:#a62e2e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafbfe}.metric strong{font-size:28px;display:block}.metric span{font-size:12px;color:var(--muted)}
+.progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.section{margin-top:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#eef0ff;color:#3b3ea3;font-size:11px;font-weight:800;margin:3px}
+.insight{background:linear-gradient(135deg,#151938,#2e347f);color:#fff;border-radius:16px;padding:20px}.insight small{color:#cbd0ff}.insight h2{font-size:23px;line-height:1.2}
+ul{margin:8px 0 0 18px;padding:0}li{margin:7px 0}.fact{color:#087c5c;font-weight:700}.infer{color:#9a6200;font-weight:700}.hyp{color:#9b3030;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;color:#667085}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stage{border:1px solid var(--line);border-radius:12px;padding:13px}.stage b{font-size:13px}.stage small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+.lab{border:2px solid #d9dcff;background:#fafaff}.sliderrow{display:grid;grid-template-columns:1fr 80px;gap:12px;align-items:center;margin:12px 0}.sliderrow input{padding:0}.score{font-size:42px;font-weight:900;color:var(--accent)}
+.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.journey{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.hero{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">RADAR DE OPORTUNIDAD LOCAL™</div>
+<div class="hero"><div><h1>Consultor estratégico dinámico</h1><p>Diagnóstico → posicionamiento → territorio → test de impacto</p></div><div class="badge">100% cliente-side · sin base de datos</div></div>
+</div></header>
+
+<main><div class="wrap">
+<div class="grid">
+<aside class="card">
+<h2>1. Tus 3 datos</h2>
+<label>Negocio + localidad</label><input id="business" placeholder="Ej. Clínica X, Valencia">
+<label>Radio de actuación</label><input id="radius" value="10 km" placeholder="5 km / 10 km / 20 km">
+<label>Presencia digital</label><textarea id="links" placeholder="Web, Instagram, Google Maps, etc."></textarea>
+<label>Opcional · evidencia pública que ya tengas</label>
+<textarea id="evidence" placeholder="Pega aquí reseñas, servicios, precios, capturas de texto o datos que quieras contrastar."></textarea>
+<div class="actions"><button class="primary" onclick="run()">Generar diagnóstico</button><button class="ghost" onclick="demo()">Cargar demo</button><button class="danger" onclick="resetAll()">Limpiar</button></div>
+<p class="note"><b>Importante:</b> esta versión funciona sin servidor ni pagos. El motor local no puede leer Google Maps, Instagram o webs automáticamente desde el navegador; para investigación web real, usa el botón de investigación y/o conecta un motor IA externo.</p>
+<div class="actions"><button class="secondary" onclick="researchLinks()">Abrir investigación local</button><button class="ghost" onclick="window.print()">Imprimir / PDF</button></div>
+</aside>
+
+<section>
+<div id="empty" class="card">
+<h2>Tu dashboard aparecerá aquí</h2>
+<p class="note">Introduce los tres datos y pulsa <b>Generar diagnóstico</b>. Después podrás modificar el territorio de posicionamiento y comprobar cómo cambia el índice.</p>
+</div>
+<div id="dashboard" class="hidden">
+
+<div class="metrics section">
+<div class="metric"><strong id="opp">—</strong><span>Índice de oportunidad</span><div class="progress"><i id="oppbar"></i></div></div>
+<div class="metric"><strong id="comp">—</strong><span>Presión competitiva</span><div class="progress"><i id="compbar"></i></div></div>
+<div class="metric"><strong id="diff">—</strong><span>Diferenciación estimada</span><div class="progress"><i id="diffbar"></i></div></div>
+<div class="metric"><strong id="risk">—</strong><span>Riesgo de fuga</span><div class="progress"><i id="riskbar"></i></div></div>
+</div>
+
+<div class="section insight"><small>🔥 EL INSIGHT QUE PROBABLEMENTE NO ESTÁS VIENDO</small><h2 id="insight">—</h2><p id="why"></p><p><b>Decisión:</b> <span id="decision"></span></p><small id="certainty"></small></div>
+
+<div class="two section">
+<div class="card"><h2>Mercado real</h2><div id="market"></div></div>
+<div class="card"><h2>Posicionamiento actual</h2><div id="position"></div></div>
+</div>
+
+<div class="card section"><h2>5 competidores a investigar primero</h2><table><thead><tr><th>#</th><th>Competidor / búsqueda</th><th>Amenaza</th><th>Qué observar</th></tr></thead><tbody id="competitors"></tbody></table><p class="note">El listado es un mapa de investigación generado a partir de la categoría y localidad introducidas; no sustituye la comprobación pública. Marca los hallazgos reales en el bloque de evidencia.</p></div>
+
+<div class="two section">
+<div class="card"><h2>Fugas probables</h2><div id="leaks"></div></div>
+<div class="card"><h2>Momento de la verdad</h2><div id="truth"></div></div>
+</div>
+
+<div class="card section"><h2>Customer Journey forense</h2><div class="journey" id="journey"></div></div>
+
+<div class="card section"><h2>DAFO competitivo</h2><div class="two"><div><h3>💪 Fortalezas</h3><div id="strengths"></div></div><div><h3>🩸 Debilidades</h3><div id="weaknesses"></div></div><div><h3>🔥 Oportunidades</h3><div id="opps"></div></div><div><h3>⚠️ Amenazas</h3><div id="threats"></div></div></div></div>
+
+<div class="card section lab">
+<h2>🧪 TERRITORY LAB — testea el posicionamiento</h2>
+<p class="note">Modifica el territorio, la promesa y la prueba. El modelo calcula el efecto esperado sobre diferenciación, relevancia y oportunidad. Es una simulación estratégica, no una medición de mercado.</p>
+<label>Territorio propuesto</label><input id="territory" value="Confianza y especialización">
+<label>Promesa</label><input id="promise" value="Resolver la necesidad con una experiencia clara y sin incertidumbre">
+<label>Prueba que tendría que existir</label><input id="proof" value="Casos, reseñas específicas, proceso visible y evidencia de resultados">
+<div class="sliderrow"><div><b>Relevancia para el cliente</b><input id="rel" type="range" min="0" max="10" value="7" oninput="lab()"></div><b id="relv">7/10</b></div>
+<div class="sliderrow"><div><b>Credibilidad del negocio</b><input id="cred" type="range" min="0" max="10" value="7" oninput="lab()"></div><b id="credv">7/10</b></div>
+<div class="sliderrow"><div><b>Espacio libre frente a competidores</b><input id="space" type="range" min="0" max="10" value="6" oninput="lab()"></div><b id="spacev">6/10</b></div>
+<div class="score" id="labscore">7.0/10</div>
+<p id="labverdict"></p>
+<div class="actions"><button class="secondary" onclick="saveScenario()">Guardar escenario</button><button class="ghost" onclick="downloadReport()">Descargar informe HTML</button></div>
+</div>
+
+<div class="card section"><h2>Plan de ataque · 30 días</h2><ol id="plan"></ol></div>
+<div class="card section"><h2>⚡ Tu negocio en 60 segundos</h2><div id="verdict"></div></div>
+<div class="card section"><h2>La frase que el propietario debe recordar</h2><p id="phrase" style="font-size:20px;font-weight:800"></p></div>
+<p class="footer">Índice estratégico orientativo. No es una métrica científica. Hechos, inferencias e hipótesis deben validarse antes de tomar decisiones económicas.</p>
+</div></section>
+</div></div></main>
+
+<script>
+const $=id=>document.getElementById(id);
+function get(){return {b:$('business').value.trim(),r:$('radius').value.trim(),l:$('links').value.trim(),e:$('evidence').value.trim()}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function score(txt){let t=txt.toLowerCase(), s=5; if(/reseñ|opinión|caso|resultado/.test(t))s+=1; if(/especializ|nicho|premium|rápido|urgente|personaliz/.test(t))s+=1; if(/precio|barato|descuento|oferta/.test(t))s-=.4; if(/sin web|no tengo|vacío/.test(t))s-=1; return Math.max(1,Math.min(10,s))}
+function run(){
+ let d=get(); if(!d.b||!d.r||!d.l){alert('Completa los 3 datos obligatorios.');return}
+ let base=score(d.b+' '+d.l+' '+d.e), diff=Math.min(10,base+.4), comp=Math.max(2,Math.min(10,8-(base-5))), risk=Math.max(2,Math.min(10,11-base)), opp=Math.max(1,Math.min(10,5.2+diff*.45-risk*.25));
+ $('empty').classList.add('hidden');$('dashboard').classList.remove('hidden');
+ setMetric('opp',opp);setMetric('comp',comp);setMetric('diff',diff);setMetric('risk',risk);
+ let cat=d.b.split(',')[0], loc=d.b.includes(',')?d.b.split(',').slice(1).join(',').trim():d.b;
+ $('insight').textContent=`Tu ventaja no debería depender de “hacer más marketing”: el punto crítico es convertir tu presencia local en una razón concreta para elegirte frente a alternativas cercanas.`;
+ $('why').textContent=`La oportunidad está en unir necesidad, prueba y territorio. Con los datos mínimos aportados, la conclusión diferencial debe tratarse como inferencia hasta contrastar reseñas, Maps y competidores.`;
+ $('decision').textContent=`validar qué promesa gana la comparación local y construir evidencia específica alrededor de ella.`;
+ $('certainty').textContent='🔎 HIPÓTESIS A VALIDAR · certeza inicial: MEDIA-BAJA';
+ $('market').innerHTML=`<p><b>Cliente:</b> persona que busca resolver una necesidad de <b>${esc(cat)}</b> en un radio de ${esc(d.r)}.</p><p><b>Necesidad:</b> resultado + confianza + facilidad de decisión.</p><p><b>Competencia predominante:</b> combinación de directa, geográfica y sustitutiva.</p>`;
+ $('position').innerHTML=`<span class="pill">Territorio inicial: ${esc(cat)}</span><p>El posicionamiento real todavía necesita contraste con el mercado. No se asume que seguidores, servicios o antigüedad equivalgan a diferenciación.</p>`;
+ const searches=[
+  [`Competidor directo`,`"${cat}" "${loc}"`,8],
+  [`Alternativa premium`,`"${cat}" premium "${loc}"`,7],
+  [`Alternativa precio`,`"${cat}" barato "${loc}"`,6],
+  [`Especialista`,`"${cat}" especialista "${loc}"`,7],
+  [`Experiencia / conveniencia`,`"${cat}" reserva opiniones "${loc}"`,6]
+ ];
+ $('competitors').innerHTML=searches.map((x,i)=>`<tr><td>${i+1}</td><td><a href="https://www.google.com/search?q=${encodeURIComponent(x[1])}" target="_blank">${esc(x[0])}</a></td><td>${x[2]}/10</td><td>Promesa, reseñas, precios, disponibilidad, fotos, CTA y prueba.</td></tr>`).join('');
+ $('leaks').innerHTML=`<ul><li><b>Fuga 1 · comparación:</b> el cliente puede no entender en segundos por qué elegirte. <span class="hyp">🔎 HIPÓTESIS A VALIDAR</span></li><li><b>Fuga 2 · confianza:</b> la prueba puede ser genérica en vez de específica para la decisión. <span class="hyp">🔎 HIPÓTESIS A VALIDAR</span></li><li><b>Fuga 3 · contacto:</b> cualquier fricción entre interés y acción puede favorecer a un competidor más cómodo. <span class="hyp">🔎 HIPÓTESIS A VALIDAR</span></li></ul>`;
+ $('truth').innerHTML=`<p><b>Etapa:</b> comparación → confianza.</p><p><b>El cliente piensa:</b> “¿Por qué este negocio y no el siguiente?”</p><p><b>Debe ver:</b> una promesa concreta + evidencia relevante + siguiente paso fácil.</p>`;
+ let stages=[['Descubrimiento','Aparecer cuando surge la necesidad.','Visibilidad y relevancia local.'],['Primera impresión','Entender qué haces y para quién.','Claridad de promesa.'],['Comparación','Distinguirte de alternativas.','Diferenciación demostrable.'],['Confianza','Reducir riesgo percibido.','Prueba específica.'],['Contacto','Poder avanzar sin esfuerzo.','Fricción de respuesta.'],['Decisión','Sentir que elegirte tiene sentido.','Valor frente a alternativas.'],['Experiencia','Recibir lo prometido.','Coherencia entre promesa y entrega.'],['Postventa','Recordarte y recomendarte.','Retención y referencias.']];
+ $('journey').innerHTML=stages.map(s=>`<div class="stage"><b>${s[0]}</b><small><b>Espera:</b> ${s[1]}</small><small><b>Riesgo:</b> ${s[2]}</small><small class="hyp">🔎 Validar con evidencia</small></div>`).join('');
+ fillList('strengths',['Proximidad y conocimiento del contexto local','Capacidad de adaptar la propuesta','Posibilidad de construir una prueba propia difícil de comparar','Relación directa con el cliente']);
+ fillList('weaknesses',['Posicionamiento posiblemente demasiado amplio','Prueba competitiva aún no contrastada','Riesgo de perder la comparación por claridad','Dependencia de fricciones del primer contacto']);
+ fillList('opps',['Ocupar un territorio más específico','Convertir resultados en evidencia comercial','Diseñar una experiencia de decisión más sencilla','Diferenciarse por una combinación difícil de copiar']);
+ fillList('threats',['Competidores con mayor prueba social','Alternativas con menor fricción','Posicionamientos premium o de precio claramente reconocibles','Plataformas que concentran la demanda']);
+ $('plan').innerHTML=['Definir y probar 2–3 territorios de posicionamiento con criterios de relevancia, credibilidad y espacio competitivo.','Auditar los 5 competidores del mapa y registrar promesa, prueba, precios, reseñas y CTA.','Reformular la primera pantalla / ficha local para responder “por qué tú” en segundos.','Convertir 3 resultados reales en pruebas específicas y comparables.','Reducir un paso entre intención y contacto/reserva.','Contrastar las 3 fugas con datos reales de clientes y consultas perdidas.','Recalcular el Territory Lab y elegir la propuesta con mejor equilibrio entre demanda y credibilidad.'].map(x=>`<li>${x}</li>`).join('');
+ $('verdict').innerHTML=`<p>🥇 <b>Mayor ventaja:</b> capacidad de construir una posición local específica.</p><p>🩸 <b>Mayor fuga:</b> comparación sin una razón inequívoca para elegirte.</p><p>⚠️ <b>Competidor más peligroso:</b> el que combine visibilidad + prueba + menor fricción; identificarlo requiere investigación real.</p><p>🔥 <b>Hueco:</b> territorio donde necesidad, evidencia y credibilidad coincidan.</p><p>🎯 <b>Momento crítico:</b> comparación/confianza.</p><p>🥊 <b>Dejar de jugar:</b> “soy otra opción de la categoría”.</p><p>🚀 <b>Empezar a jugar:</b> “soy la opción más lógica para una necesidad concreta”.</p><p>💡 <b>Cambio #1:</b> convertir la propuesta en una promesa demostrable.</p>`;
+ $('phrase').textContent=`“Tu problema no es tener que hacer más marketing. Tu verdadera oportunidad está en hacer que la elección de ${cat} parezca más fácil y más segura que la alternativa local.”`;
+ lab();
+}
+function setMetric(id,v){$(id).textContent=v.toFixed(1)+'/10';$(id+'bar').style.width=(v*10)+'%'}
+function fillList(id,a){$(id).innerHTML='<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
+function lab(){let r=+$('rel').value,c=+$('cred').value,s=+$('space').value,base=(r*.4+c*.35+s*.25);$('relv').textContent=r+'/10';$('credv').textContent=c+'/10';$('spacev').textContent=s+'/10';$('labscore').textContent=base.toFixed(1)+'/10';$('labverdict').innerHTML=base>=8?'<b>🟢 Fuerte:</b> merece test comercial.':base>=6?'<b>🟠 Prometedor:</b> necesita más prueba o espacio competitivo.':'<b>🔴 Débil:</b> no cambies el posicionamiento todavía; valida la necesidad.'}
+function demo(){$('business').value='Estudio de fisioterapia, Valencia';$('radius').value='10 km';$('links').value='https://ejemplo.com · Instagram: @ejemplo';$('evidence').value='Especialización en dolor y recuperación; atención personalizada; reseñas positivas.';run()}
+function resetAll(){localStorage.clear();location.reload()}
+function saveScenario(){localStorage.setItem('radarScenario',JSON.stringify({t:$('territory').value,p:$('promise').value,pr:$('proof').value,r:$('rel').value,c:$('cred').value,s:$('space').value}));alert('Escenario guardado en este dispositivo.')}
+function researchLinks(){let d=get();if(!d.b){alert('Introduce primero el negocio y localidad.');return}let q=encodeURIComponent(d.b);window.open('https://www.google.com/search?q='+q,'_blank');window.open('https://www.google.com/maps/search/'+q,'_blank');window.open('https://www.google.com/search?q='+encodeURIComponent(d.b+' Instagram'),'_blank')}
+function downloadReport(){let html='<!doctype html>'+document.documentElement.outerHTML;let blob=new Blob([html],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='radar-oportunidad-local.html';a.click();URL.revokeObjectURL(a.href)}
+</script>
+</body></html>
